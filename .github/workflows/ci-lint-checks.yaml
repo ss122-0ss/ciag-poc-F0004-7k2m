@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Jaeger Authors.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Lint Checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request-preconditions:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+    - uses: ./.github/actions/block-pr-from-main-branch

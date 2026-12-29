@@ -1,0 +1,22 @@
+# Copyright (c) 2026 The Jaeger Authors.
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI Orchestrator
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Upstream routes pull_request runs through ci-orchestrator-stage1.yml
+  # which calls ci-lint-checks.yaml, whose pull-request-preconditions job
+  # invokes ./.github/actions/block-pr-from-main-branch.
+  stage1:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/ci-orchestrator-stage1.yml
+    secrets: inherit
